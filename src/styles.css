@@ -1,0 +1,533 @@
+/* ==========================================================
+   UI LAB — LAYOUT & COMPONENT STYLES
+   ========================================================== */
+
+.page {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------------------------------------------------------- HERO */
+.hero {
+  position: relative;
+  padding: var(--s-24) var(--s-6) var(--s-20);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, var(--accent-soft), transparent 45%),
+    radial-gradient(circle at 85% 0%, var(--success-soft), transparent 40%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-6);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s-5);
+}
+
+.hero__sub {
+  font-size: 17px;
+  color: var(--text-dim);
+  line-height: 1.65;
+  max-width: 480px;
+  margin: 0 auto var(--s-8);
+}
+
+.hero__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.hero__sep { opacity: 0.4; }
+
+/* ---------------------------------------------------------- GRID */
+.grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--s-16) var(--s-6) var(--s-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+/* ---------------------------------------------------------- SPECIMEN (signature wrapper) */
+.specimen {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease);
+}
+
+.specimen:hover {
+  border-color: var(--border-strong);
+}
+
+.specimen__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.specimen__heading {
+  display: flex;
+  gap: var(--s-4);
+  align-items: flex-start;
+}
+
+.specimen__index {
+  font-size: 13px;
+  color: var(--text-faint);
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+
+.specimen__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.specimen__desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.55;
+  max-width: 480px;
+}
+
+.specimen__controls {
+  flex-shrink: 0;
+}
+
+.specimen__viewtoggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.specimen__viewbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: var(--s-2) var(--s-3);
+  color: var(--text-dim);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.specimen__viewbtn--active {
+  background: var(--bg-raised-2);
+  color: var(--text);
+}
+
+.specimen__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  display: inline-block;
+}
+
+/* Stage where the live demo or code sits */
+.specimen__stage {
+  min-height: 220px;
+  position: relative;
+}
+
+.specimen__stage-live {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-10) var(--s-6);
+}
+
+.stage-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.specimen__stage-code {
+  position: relative;
+  background: #08090B;
+}
+
+.specimen__pre {
+  margin: 0;
+  padding: var(--s-6);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #C9CDD3;
+  overflow-x: auto;
+  max-height: 360px;
+}
+
+.specimen__copy {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  font-size: 12px;
+  padding: var(--s-1) var(--s-3);
+  background: var(--bg-raised-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  color: var(--text-dim);
+  z-index: 2;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.specimen__copy:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.specimen__footer {
+  display: flex;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-6);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.specimen__tag {
+  font-size: 11px;
+  color: var(--text-faint);
+  background: var(--bg-raised-2);
+  border-radius: var(--r-sm);
+  padding: 3px 8px;
+}
+
+/* ---------------------------------------------------------- 01 MAGNETIC BUTTON */
+.demo-btn {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  padding: var(--s-4) var(--s-8);
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r-md);
+  will-change: transform;
+}
+
+.spec-magnetic-btn {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  padding: var(--s-4) var(--s-8);
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r-md);
+  will-change: transform;
+}
+
+.demo-btn--ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-dim);
+}
+
+.demo-btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* ---------------------------------------------------------- 02 TILT CARD */
+.spec-tilt-card {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  background: var(--bg-raised-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--s-6);
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.spec-tilt-card__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.spec-tilt-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------------------------------------------------------- 03 TOGGLE */
+.spec-toggle {
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--bg-raised-2);
+  border: 1px solid var(--border-strong);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.spec-toggle--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  justify-content: flex-end;
+}
+
+.spec-toggle__thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  display: block;
+}
+
+/* ---------------------------------------------------------- 04 COUNTER */
+.spec-counter {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--success);
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------- 05 SCRAMBLE */
+.spec-scramble {
+  font-size: 20px;
+  color: var(--accent-text);
+  letter-spacing: 0.04em;
+  white-space: pre;
+}
+
+/* ---------------------------------------------------------- 06 ACCORDION */
+.spec-accordion {
+  width: 100%;
+  padding: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.spec-accordion__item {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.spec-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-4) var(--s-5);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.spec-accordion__icon {
+  color: var(--accent);
+  font-size: 18px;
+  display: inline-block;
+}
+
+.spec-accordion__panel {
+  overflow: hidden;
+}
+
+.spec-accordion__panel-inner {
+  padding: 0 var(--s-5) var(--s-4);
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------- 07 MODAL */
+.spec-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-6);
+}
+
+.spec-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px -12px rgba(0,0,0,0.5);
+}
+
+.spec-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-5) var(--s-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-modal__header h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.spec-modal__close {
+  color: var(--text-faint);
+  font-size: 14px;
+}
+
+.spec-modal__close:hover { color: var(--text); }
+
+.spec-modal__body {
+  padding: var(--s-6);
+}
+
+/* ---------------------------------------------------------- 08 ORBIT LOADER */
+.spec-orbit {
+  position: relative;
+}
+
+.spec-orbit__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  top: 0;
+  left: 50%;
+  transform-origin: 0 24px;
+  margin-left: -4px;
+}
+
+.spec-orbit__dot:nth-child(2) { background: var(--success); }
+.spec-orbit__dot:nth-child(3) { background: var(--warn); }
+
+/* ---------------------------------------------------------- 09 SPOTLIGHT CARD */
+.spec-spotlight {
+  position: relative;
+  width: 100%;
+  padding: var(--s-8);
+  background: var(--bg-raised-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  text-align: center;
+}
+
+.spec-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--accent-soft),
+    transparent 60%
+  );
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.25s var(--ease);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------- FOOTER */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: var(--s-10) var(--s-6);
+}
+
+.footer__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.footer__role {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.footer__links {
+  display: flex;
+  gap: var(--s-6);
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.footer__links a:hover { color: var(--accent-text); }
+
+/* ---------------------------------------------------------- RESPONSIVE */
+@media (max-width: 640px) {
+  .hero { padding: var(--s-16) var(--s-4) var(--s-12); }
+  .specimen__header { flex-direction: column; }
+  .specimen__controls { width: 100%; }
+  .specimen__viewtoggle { width: 100%; }
+  .specimen__viewbtn { flex: 1; justify-content: center; }
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}

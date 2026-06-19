@@ -1,0 +1,97 @@
+/* ==========================================================
+   UI LAB — DESIGN TOKENS
+   Signature: dark technical "specimen catalog" aesthetic
+   ========================================================== */
+
+:root {
+  /* ---- Color: named, deliberate ---- */
+  --bg:            #0B0D10;   /* near-black canvas */
+  --bg-raised:     #13161B;   /* card surface */
+  --bg-raised-2:   #1A1E25;   /* hover / nested surface */
+  --border:        #232830;
+  --border-strong: #343B46;
+
+  --text:          #EDEFF2;   /* primary */
+  --text-dim:      #9BA1AC;   /* secondary */
+  --text-faint:    #5C6370;   /* metadata / labels */
+
+  --accent:        #6E56CF;   /* violet — signature */
+  --accent-soft:   #6E56CF22;
+  --accent-text:   #B6A5F0;
+
+  --success:       #3FB68B;   /* mint — "live" state */
+  --success-soft:  #3FB68B1A;
+
+  --warn:          #D6A04A;
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* ---- Spacing (8px grid) ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-20: 5rem;
+  --s-24: 6rem;
+
+  /* ---- Radius — sharp, technical, not soft SaaS ---- */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle grain texture on the canvas — gives the dark bg depth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+code, .mono { font-family: var(--font-mono); }
